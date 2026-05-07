@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio Sobre Mim</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="book-container">
+        <div class="book">
+            
+            <!-- Página 1: Capa/Sobre -->
+            <div class="page" id="p1">
+                <div class="front">
+                    <img src="1000006302.jpg" alt="minha-foto" class="profile-img">
+                    <h1>Eleuterio Oliver</h1>
+                    <p>Desenvolvedor de Sistemas do SENAI</p>
+                    <button onclick="nextPage(0)">Ver Mais</button>
+                </div>
+                <div class="back">
+                    <h2>Sobre Mim</h2>
+                    <p>Eleuterio Oliver é um Desenvolvedor de Sistemas especializado na area de Bancos de Dados aonde ele procura se alistar em uma boa</p>
+                    <button onclick="prevPage(0)">De Volta</button>
+                </div>
+            </div>
+
+            <!-- Página 2: Projetos -->
+            <div class="page" id="p2">
+                    <div class="front">
+                    <h2>Linguagens de Programação</h2>
+                    <p>HTML5, CSS3, JavaScript, Java e Python.</p>
+                    <button onclick="nextPage(1)">mais ainda</button>
+                    <div class="back">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 3: Contato -->
+            <div class="page" id="p3">
+                <div class="front">
+                    <h2>Quer entrar em contato com migo? Aqui minhas redes sociais</h2>
+                    <p>E-mail: olivereleuterio500@gmail.com</p>
+                    <p>LinkedIn: https://www.linkedin.com/in/eleuterio-oliver-dos-santos-meo/</p>
+                    <p>GitHub: @Eleuterio Oliver</p>
+                    <button onclick="prevPage(2)">Voltar</button>
+                </div>
+                <div class="back">
+                    <h2>Fim</h2>
+                    <p>Obrigado por visitar!</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const pages = document.querySelectorAll('.page');
+        
+        function nextPage(index) {
+            pages[index].classList.add('flipped');
+        }
+
+        function prevPage(index) {
+            pages[index].classList.remove('flipped');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0a619b;
+    perspective: 1500px; /* Necessário para o efeito 3D */
+}
+
+.profile-img {
+    width: 120px;          /* Largura da foto */
+    height: 120px;         /* Altura da foto */
+    border-radius: 50%;    /* Deixa a foto redonda */
+    object-fit: cover;     /* Garante que a foto não fique esticada */
+    border: 4px solid #000000; /* Adiciona uma borda azul ao redor */
+    margin-bottom: 15px;   /* Espaço entre a foto e o nome */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra suave */
+}
+.book-container {
+    width: 350px;
+    height: 450px;
+    position: relative;
+}
+
+.book {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.page {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: left;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+    cursor: pointer;
+}
+
+.front, .back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 30px;
+    backface-visibility: hidden; /* Esconde o verso quando a página vira */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: inset 3px 0px 20px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.1);
+    border-radius: 5px 15px 15px 5px;
+}
+
+.front {
+    background-color: #ffffff;
+    z-index: 2;
+}
+
+.back {
+    background-color: #f9f9f9;
+    transform: rotateY(180deg);
+    z-index: 1;
+}
+
+/* Efeito de virada */
+.page.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* Conteúdo */
+h1 { color: #2c3e50; margin-bottom: 10px; font-size: 1.5rem; }
+h2 { color: #3498db; margin-bottom: 15px; }
+p { color: #7f8c8d; line-height: 1.6; }
+ul { list-style: none; text-align: left; margin-top: 10px; }
+li { margin-bottom: 8px; font-size: 0.9rem; }
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    background: #3498db;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #2980b9;
+}
+
+/* Ajuste de profundidade (Z-index) para as páginas */
+#p1 { z-index: 3; }
+#p2 { z-index: 2; }
+#p3 { z-index: 1; }
